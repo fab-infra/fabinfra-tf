@@ -136,8 +136,8 @@ resource "google_compute_firewall" "vpn_firewall" {
   target_tags   = ["openvpn"]
 
   allow {
-    protocol = "tcp"
-    ports    = ["443", "1194"]
+    protocol = "udp"
+    ports    = ["1194"]
   }
 }
 

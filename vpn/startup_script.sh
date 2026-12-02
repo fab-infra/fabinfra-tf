@@ -5,7 +5,7 @@ curl -sS https://dl.google.com/cloudagents/add-google-cloud-ops-agent-repo.sh | 
 
 # Install packages
 apt-get -q update
-DEBIAN_FRONTEND="noninteractive" apt-get -q install -y -o Dpkg::Options::="--force-confnew" --no-install-recommends firewalld nftables openvpn
+DEBIAN_FRONTEND="noninteractive" apt-get -q install -y -o Dpkg::Options::="--force-confnew" --no-install-recommends firewalld linux-headers-$(uname -r) nftables openvpn openvpn-dco-dkms
 
 # Enable IP forwarding
 echo "net.ipv4.ip_forward=1" > /etc/sysctl.d/99-custom.conf
@@ -16,9 +16,7 @@ systemctl enable firewalld
 systemctl start firewalld
 firewall-cmd --permanent --zone=public --add-interface=eth0
 firewall-cmd --permanent --zone=public --add-interface=ens4
-firewall-cmd --permanent --zone=public --add-service=https
-firewall-cmd --permanent --zone=public --add-port=1194/tcp
-firewall-cmd --permanent --zone=public --add-forward-port=port=443:proto=tcp:toport=1194
+firewall-cmd --permanent --zone=public --add-port=1194/udp
 firewall-cmd --permanent --new-zone=vpn
 firewall-cmd --permanent --zone=vpn --add-interface=tun0
 firewall-cmd --permanent --new-zone=default
@@ -37,10 +35,12 @@ gcloud secrets versions access latest --secret="${servercert_secret_id}" > "/etc
 gcloud secrets versions access latest --secret="${serverkey_secret_id}" > "/etc/openvpn/server/serverkey.pem"
 cat <<EOF > /etc/openvpn/server/server.conf
 port 1194
-proto tcp-server
+proto udp
 mode server
 tls-server
 dev tun
+tun-mtu 1400
+topology subnet
 max-clients 10
 duplicate-cn
 server 10.8.3.0 255.255.255.0
@@ -49,7 +49,6 @@ cert servercert.pem
 key serverkey.pem
 dh dh2048.pem
 keepalive 10 120
-comp-lzo
 verb 4
 mute 10
 EOF
