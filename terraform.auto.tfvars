@@ -26,10 +26,10 @@ k8s_host = "https://k8s-master.fabinfra.net:6443"
 
 # Kubernetes config
 k8s_calico_version = "v3.30.5"
-k8s_certmanager_version = "v1.19.1"
+k8s_certmanager_version = "v1.21.3"
 # k8s_certmanager_root_ca_crt = "toComplete"
 # k8s_certmanager_root_ca_key = "toComplete"
-k8s_certmanager_webhook_ovh_version = "0.9.4"
+k8s_certmanager_webhook_ovh_version = "0.9.20"
 # k8s_certmanager_webhook_ovh_application_key = "toComplete"
 # k8s_certmanager_webhook_ovh_application_secret = "toComplete"
 # k8s_certmanager_webhook_ovh_consumer_key = "toComplete"
