@@ -7,83 +7,7 @@ resource "kubernetes_storage_class" "k8s_local_storage" {
   volume_binding_mode = "WaitForFirstConsumer"
 }
 
-// Admin user service account
-resource "kubernetes_service_account" "k8s_admin_user" {
-  metadata {
-    name      = "admin-user"
-    namespace = "kube-system"
-  }
-  automount_service_account_token = false
-}
-
-// Admin user token
-resource "kubernetes_secret" "k8s_admin_user_token" {
-  metadata {
-    name      = "admin-user-token"
-    namespace = "kube-system"
-    annotations = {
-      "kubernetes.io/service-account.name" = kubernetes_service_account.k8s_admin_user.metadata[0].name
-    }
-  }
-  type = "kubernetes.io/service-account-token"
-}
-
-// Admin user cluster role binding
-resource "kubernetes_cluster_role_binding" "k8s_admin_user_cluster_role_binding" {
-  metadata {
-    name = "admin-user"
-  }
-  role_ref {
-    api_group = "rbac.authorization.k8s.io"
-    kind      = "ClusterRole"
-    name      = "cluster-admin"
-  }
-  subject {
-    kind      = "ServiceAccount"
-    name      = kubernetes_service_account.k8s_admin_user.metadata[0].name
-    namespace = kubernetes_service_account.k8s_admin_user.metadata[0].namespace
-  }
-}
-
-// Terraform service account
-resource "kubernetes_service_account" "k8s_terraform_sa" {
-  metadata {
-    name      = "terraform"
-    namespace = "kube-system"
-  }
-  automount_service_account_token = false
-}
-
-// Terraform token
-resource "kubernetes_secret" "k8s_terraform_sa_token" {
-  metadata {
-    name      = "terraform-token"
-    namespace = "kube-system"
-    annotations = {
-      "kubernetes.io/service-account.name" = kubernetes_service_account.k8s_terraform_sa.metadata[0].name
-    }
-  }
-  type = "kubernetes.io/service-account-token"
-}
-
-// Terraform cluster role binding
-resource "kubernetes_cluster_role_binding" "k8s_terraform_sa_cluster_role_binding" {
-  metadata {
-    name = "terraform"
-  }
-  role_ref {
-    api_group = "rbac.authorization.k8s.io"
-    kind      = "ClusterRole"
-    name      = "cluster-admin"
-  }
-  subject {
-    kind      = "ServiceAccount"
-    name      = kubernetes_service_account.k8s_terraform_sa.metadata[0].name
-    namespace = kubernetes_service_account.k8s_terraform_sa.metadata[0].namespace
-  }
-}
-
-// Calico Tigera operator namespace
+// Calico Tigera operator
 resource "kubernetes_namespace" "k8s_calico_ns" {
   metadata {
     name = "tigera-operator"
@@ -92,8 +16,6 @@ resource "kubernetes_namespace" "k8s_calico_ns" {
     }
   }
 }
-
-// Calico Tigera operator
 resource "helm_release" "k8s_calico" {
   name       = "calico"
   repository = "https://docs.projectcalico.org/charts"
@@ -104,7 +26,7 @@ resource "helm_release" "k8s_calico" {
   values = [file("${path.module}/k8s/values/calico.values.yaml")]
 }
 
-// Cert-manager namespace
+// Cert-manager
 resource "kubernetes_namespace" "k8s_certmanager_ns" {
   metadata {
     name = "cert-manager"
@@ -113,8 +35,6 @@ resource "kubernetes_namespace" "k8s_certmanager_ns" {
     }
   }
 }
-
-// Cert-manager
 resource "helm_release" "k8s_certmanager" {
   name       = "cert-manager"
   repository = "https://charts.jetstack.io"
@@ -167,7 +87,7 @@ resource "helm_release" "k8s_certmanager_webhook_ovh" {
   }
 }
 
-// Elastic ECK operator namespace
+// Elastic ECK operator
 resource "kubernetes_namespace" "k8s_elastic_operator_ns" {
   metadata {
     name = "elastic-system"
@@ -176,8 +96,6 @@ resource "kubernetes_namespace" "k8s_elastic_operator_ns" {
     }
   }
 }
-
-// Elastic ECK operator
 resource "helm_release" "k8s_elastic_operator" {
   name       = "elastic-operator"
   repository = "https://helm.elastic.co"
@@ -186,7 +104,7 @@ resource "helm_release" "k8s_elastic_operator" {
   namespace  = kubernetes_namespace.k8s_elastic_operator_ns.metadata[0].name
 }
 
-// Ingress Nginx namespace
+// Ingress Nginx
 resource "kubernetes_namespace" "k8s_ingress_nginx_ns" {
   metadata {
     name = "ingress-nginx"
@@ -195,8 +113,6 @@ resource "kubernetes_namespace" "k8s_ingress_nginx_ns" {
     }
   }
 }
-
-// Ingress Nginx
 resource "helm_release" "k8s_ingress_nginx" {
   name       = "ingress-nginx"
   repository = "https://kubernetes.github.io/ingress-nginx/"
@@ -230,7 +146,7 @@ resource "helm_release" "k8s_metrics_server" {
   namespace  = "kube-system"
 }
 
-// OpenEBS namespace
+// OpenEBS
 resource "kubernetes_namespace" "k8s_openebs_ns" {
   metadata {
     name = "openebs"
@@ -239,8 +155,6 @@ resource "kubernetes_namespace" "k8s_openebs_ns" {
     }
   }
 }
-
-// OpenEBS
 resource "helm_release" "k8s_openebs" {
   name       = "openebs"
   repository = "https://openebs.github.io/openebs"
@@ -251,7 +165,7 @@ resource "helm_release" "k8s_openebs" {
   values = [file("${path.module}/k8s/values/openebs.values.yaml")]
 }
 
-// Velero namespace
+// Velero
 resource "kubernetes_namespace" "k8s_velero_ns" {
   metadata {
     name = "velero"
@@ -260,8 +174,6 @@ resource "kubernetes_namespace" "k8s_velero_ns" {
     }
   }
 }
-
-// Velero
 resource "helm_release" "k8s_velero" {
   name       = "velero"
   repository = "https://vmware-tanzu.github.io/helm-charts"
@@ -272,7 +184,7 @@ resource "helm_release" "k8s_velero" {
   values = [file("${path.module}/k8s/values/velero.values.yaml")]
 
   set_sensitive {
-    name = "credentials.secretContents.cloud"
+    name  = "credentials.secretContents.cloud"
     value = "[default]\naws_access_key_id=${var.k8s_velero_s3_access_key_id}\naws_secret_access_key=${var.k8s_velero_s3_secret_access_key}\n"
   }
 }
