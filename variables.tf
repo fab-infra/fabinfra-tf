@@ -182,6 +182,21 @@ variable "storage_bucket_names" {
   type        = list(string)
   description = "Storage bucket names (excluding prefix)"
 }
+variable "storage_bucket_options" {
+  default = {}
+  type = map(object({
+    encryption = optional(object({
+      algorithm = string
+    }), {
+      algorithm = "PLAINTEXT"
+    })
+    versioning = optional(object({
+      status = string
+    }), {
+      status = "DISABLED"
+    })
+  }))
+}
 variable "storage_bucket_rules" {
   default = {}
   type = map(list(object({

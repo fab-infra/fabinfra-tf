@@ -1,18 +1,20 @@
 // OVH storage buckets
-resource "ovh_cloud_project_storage" "ovh_bucket" {
+resource "ovh_cloud_storage_object_bucket" "ovh_bucket" {
   for_each     = toset(var.storage_bucket_names)
   service_name = var.ovh_project_id
-  region_name  = var.ovh_region
+  region       = var.ovh_region
   name         = "${var.storage_bucket_prefix}-${each.value}"
+
+  encryption = var.storage_bucket_options[each.value].encryption
+  versioning = var.storage_bucket_options[each.value].versioning
 }
 
 // OVH storage buckets lifecycle rules
-resource "ovh_cloud_project_storage_object_bucket_lifecycle_configuration" "ovh_bucket_lifecycle" {
-  for_each       = var.storage_bucket_rules
-  service_name   = ovh_cloud_project_storage.ovh_bucket[each.key].service_name
-  region_name    = ovh_cloud_project_storage.ovh_bucket[each.key].region_name
-  container_name = ovh_cloud_project_storage.ovh_bucket[each.key].name
-  rules          = each.value
+resource "ovh_cloud_storage_object_bucket_lifecycle" "ovh_bucket_lifecycle" {
+  for_each     = var.storage_bucket_rules
+  service_name = ovh_cloud_storage_object_bucket.ovh_bucket[each.key].service_name
+  bucket_id    = ovh_cloud_storage_object_bucket.ovh_bucket[each.key].id
+  rules        = each.value
 }
 
 // GCS bucket for project files

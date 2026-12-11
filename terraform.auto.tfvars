@@ -91,12 +91,27 @@ infra_otelcol_version = "0.158.1"
 
 # Storage
 storage_bucket_prefix = "fabinfra-net"
-storage_bucket_names = [ "backups" ]
+storage_bucket_names = [ "backups", "terraform" ]
+storage_bucket_options = {
+  "backups" = {
+    encryption = {
+      algorithm = "AES256"
+    }
+  }
+  "terraform" = {
+    encryption = {
+      algorithm = "AES256"
+    }
+    versioning = {
+      status = "ENABLED"
+    }
+  }
+}
 storage_bucket_rules = {
   "backups" = [
     {
       id: "30d-infrequent-access"
-      status: "enabled"
+      status: "ENABLED"
       transitions: [
         {
           days: 30
