@@ -7,7 +7,6 @@ ovh_endpoint = "ovh-eu"
 ovh_region = "RBX"
 
 # GCP provider
-#gcp_credentials = "toComplete"
 gcp_project_id = "fabinfra-net"
 gcp_region = "europe-west1"
 gcp_billing_notification_email = "webmaster@fabinfra.net"

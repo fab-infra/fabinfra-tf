@@ -22,10 +22,6 @@ variable "ovh_region" {
 }
 
 // Google Cloud provider
-variable "gcp_credentials" {
-  description = "Terraform service account credentials JSON file"
-  sensitive   = true
-}
 variable "gcp_project_id" {
   description = "GCP project ID"
 }

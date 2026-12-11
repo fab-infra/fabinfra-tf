@@ -8,9 +8,8 @@ provider "ovh" {
 
 // Google Cloud provider
 provider "google" {
-  credentials = var.gcp_credentials
-  project     = var.gcp_project_id
-  region      = var.gcp_region
+  project = var.gcp_project_id
+  region  = var.gcp_region
 }
 
 // Grafana provider

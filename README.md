@@ -18,9 +18,13 @@ The main underlying provider is currently [OVH](https://www.ovh.com). Some resou
 
 ## Deployment
 
-For development and deployment, download and install [Terraform CLI](https://www.terraform.io/downloads.html) version 1.0 or higher.
+For development and deployment, download and install [Terraform CLI](https://www.terraform.io/downloads.html).
 
-Create a `terraform.tfvars` file to customize sensitive variables marked as `"toComplete"` in `terrafom.auto.tfvars`. See `variables.tf` for more information.
+Set the `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` environment variables for S3 backend authentication.
+
+Set the `GOOGLE_CREDENTIALS` environment variable for GCP authentication or use `gcloud auth application-default login`.
+
+Create a `terraform.tfvars` file to customize sensitive variables marked as `"toComplete"` in `terraform.auto.tfvars`. See `variables.tf` for more information.
 
 When done, you may execute the following commands in this repository:
 ```
@@ -33,5 +37,3 @@ terraform plan
 # Apply infrastructure changes
 terraform apply
 ```
-
-The Terraform state is stored in a [Terraform Cloud](https://app.terraform.io/app/fabinfra/workspaces/fabinfra-tf) workspace.
