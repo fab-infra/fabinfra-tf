@@ -1,9 +1,10 @@
-installCRDs: true
 config:
   gatewayAPI:
     enabled: true
     enableListenerSet: true
   featureGates:
     ListenerSets: true
+crds:
+  enabled: true
 nodeSelector:
   server-role-web: 'true'
