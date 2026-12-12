@@ -212,6 +212,9 @@ variable "storage_bucket_rules" {
       days          = number
       storage_class = string
     })))
+    noncurrent_version_expiration = optional(object({
+      noncurrent_days = number
+    }))
   })))
   description = "Storage bucket lifecycle rules (map of bucket name to list of rules)"
 }

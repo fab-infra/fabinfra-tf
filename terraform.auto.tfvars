@@ -120,6 +120,21 @@ storage_bucket_rules = {
       ]
     }
   ]
+  "terraform" = [
+    {
+      id: "expire-plans"
+      status: "ENABLED"
+      filter: {
+        prefix: "plans/"
+      }
+      expiration: {
+        days: 7
+      }
+      noncurrent_version_expiration: {
+        noncurrent_days: 7
+      }
+    }
+  ]
 }
 
 # Uptime checks

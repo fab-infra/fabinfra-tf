@@ -18,7 +18,9 @@ The main underlying provider is currently [OVH](https://www.ovh.com). Some resou
 
 ## Deployment
 
-For development and deployment, download and install [Terraform CLI](https://www.terraform.io/downloads.html).
+### From your computer
+
+For local development and deployment, download and install [Terraform CLI](https://www.terraform.io/downloads.html).
 
 Set the `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` environment variables for S3 backend authentication.
 
@@ -37,3 +39,13 @@ terraform plan
 # Apply infrastructure changes
 terraform apply
 ```
+
+### From GitHub Actions
+
+Pull requests to `master` run a Terraform plan (fork PRs are skipped). Pushes to `master` run plan and apply after approval through the `prod` GitHub environment. Runs are serialized: a newer pending push replaces an older pending push, without cancelling the running workflow.
+
+Prerequisites :
+
+- Configure the `prod` environment with required reviewers.
+- Add repository secrets `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, and `GOOGLE_CREDENTIALS`.
+- Store `terraform.tfvars` in the state bucket.
