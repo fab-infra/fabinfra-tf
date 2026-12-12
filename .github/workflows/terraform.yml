@@ -28,7 +28,9 @@ jobs:
     permissions:
       contents: read
       issues: write
+      pull-requests: write
     outputs:
+      exitcode: ${{ steps.create-plan.outputs.exitcode }}
       plan_key: ${{ steps.upload-plan.outputs.plan_key }}
       plan_sha256: ${{ steps.upload-plan.outputs.plan_sha256 }}
     env:
@@ -54,11 +56,16 @@ jobs:
 
       - name: Create Terraform plan
         id: create-plan
-        run: terraform plan -input=false -no-color -out=terraform.tfplan
+        run: terraform plan -input=false -no-color -detailed-exitcode -out=terraform.tfplan
+        continue-on-error: true
+
+      - name: Check Terraform plan result
+        if: steps.create-plan.outputs.exitcode != '0' && steps.create-plan.outputs.exitcode != '2'
+        run: echo "Plan has errors, please check the previous step logs." && exit 1
 
       - name: Upload plan
         id: upload-plan
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && steps.create-plan.outputs.exitcode == '2'
         run: |
           plan_key="plans/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.tfplan"
           plan_sha256="$(sha256sum terraform.tfplan | cut -d ' ' -f 1)"
@@ -67,11 +74,12 @@ jobs:
           echo "plan_key=${plan_key}" >> "$GITHUB_OUTPUT"
           echo "plan_sha256=${plan_sha256}" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+      - name: Add comment to Pull Request
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         if: github.event_name == 'pull_request'
         env:
           PLAN_STDOUT: "terraform\n${{ steps.create-plan.outputs.stdout }}"
-          PLAN_OUTCOME: ${{ steps.create-plan.outcome }}
+          PLAN_OUTCOME: ${{ steps.create-plan.outputs.exitcode == '2' && 'success' || steps.create-plan.outcome }}
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
@@ -94,7 +102,7 @@ jobs:
 
   apply:
     name: Terraform apply
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master' && needs.plan.outputs.exitcode == '2'
     needs: plan
     runs-on: ubuntu-latest
     environment:
