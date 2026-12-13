@@ -7,6 +7,18 @@ resource "kubernetes_storage_class_v1" "k8s_local_storage" {
   volume_binding_mode = "WaitForFirstConsumer"
 }
 
+// Extra namespaces
+resource "kubernetes_namespace_v1" "k8s_extra_ns" {
+  for_each = toset(var.k8s_namespaces)
+
+  metadata {
+    name = each.value
+    labels = {
+      "name" = each.value
+    }
+  }
+}
+
 // Calico Tigera operator
 resource "kubernetes_namespace_v1" "k8s_calico_ns" {
   metadata {

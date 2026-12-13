@@ -106,6 +106,11 @@ variable "k8s_kubelet_csr_approver_version" {
 variable "k8s_metrics_server_version" {
   description = "Metrics Server chart version"
 }
+variable "k8s_namespaces" {
+  default     = []
+  type        = list(string)
+  description = "Extra Kubernetes namespaces to create"
+}
 variable "k8s_openebs_version" {
   description = "OpenEBS chart version"
 }
