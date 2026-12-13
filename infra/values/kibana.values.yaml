@@ -2,7 +2,7 @@ fullnameOverride: kibana
 
 image:
   repository: docker.elastic.co/kibana/kibana
-  tag: "9.5.7"
+  tag: "9.6.0"
 
 podSecurityContext:
   runAsUser: 1000
