@@ -29,7 +29,7 @@ provider "kubernetes" {
 
 // Helm provider
 provider "helm" {
-  kubernetes {
+  kubernetes = {
     host                   = var.k8s_host
     cluster_ca_certificate = base64decode(var.k8s_ca_cert)
     token                  = var.k8s_token

@@ -2,23 +2,23 @@ terraform {
   required_providers {
     ovh = {
       source = "ovh/ovh"
-      version = "~> 2.12"
+      version = "~> 2.27"
     }
     google = {
       source  = "hashicorp/google"
-      version = "~> 5.16"
+      version = "~> 8.12"
     }
     grafana = {
       source = "grafana/grafana"
-      version = "~> 2.11"
+      version = "~> 5.2"
     }
     kubernetes = {
       source = "hashicorp/kubernetes"
-      version = "~> 2.25"
+      version = "~> 3.6"
     }
     helm = {
       source = "hashicorp/helm"
-      version = "~> 2.12"
+      version = "~> 3.3"
     }
   }
 }
