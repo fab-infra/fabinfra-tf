@@ -4,9 +4,8 @@ resource "ovh_cloud_storage_object_bucket" "ovh_bucket" {
   service_name = var.ovh_project_id
   region       = var.ovh_region
   name         = "${var.storage_bucket_prefix}-${each.value}"
-
-  encryption = var.storage_bucket_options[each.value].encryption
-  versioning = var.storage_bucket_options[each.value].versioning
+  encryption   = try(var.storage_bucket_options[each.value].encryption, null)
+  versioning   = try(var.storage_bucket_options[each.value].versioning, null)
 }
 
 // OVH storage buckets lifecycle rules

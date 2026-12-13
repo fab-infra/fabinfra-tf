@@ -196,6 +196,7 @@ variable "storage_bucket_options" {
       status = "DISABLED"
     })
   }))
+  description = "Storage bucket options (map of bucket name to options)"
 }
 variable "storage_bucket_rules" {
   default = {}
