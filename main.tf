@@ -1,4 +1,4 @@
-// OVH provider
+# OVH provider
 provider "ovh" {
   endpoint           = var.ovh_endpoint
   application_key    = var.ovh_application_key
@@ -6,13 +6,13 @@ provider "ovh" {
   consumer_key       = var.ovh_consumer_key
 }
 
-// Google Cloud provider
+# Google Cloud provider
 provider "google" {
   project = var.gcp_project_id
   region  = var.gcp_region
 }
 
-// Grafana provider
+# Grafana provider
 provider "grafana" {
   url             = var.grafana_url
   auth            = var.grafana_auth
@@ -20,14 +20,14 @@ provider "grafana" {
   sm_access_token = var.grafana_sm_access_token
 }
 
-// Kubernetes provider
+# Kubernetes provider
 provider "kubernetes" {
   host                   = var.k8s_host
   cluster_ca_certificate = base64decode(var.k8s_ca_cert)
   token                  = var.k8s_token
 }
 
-// Helm provider
+# Helm provider
 provider "helm" {
   kubernetes = {
     host                   = var.k8s_host
@@ -36,7 +36,7 @@ provider "helm" {
   }
 }
 
-// Google billing email notification channel
+# Google billing email notification channel
 resource "google_monitoring_notification_channel" "billing_notification_channel_email" {
   display_name = "Billing notification channel (email)"
   type         = "email"

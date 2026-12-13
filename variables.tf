@@ -1,4 +1,4 @@
-// OVH provider
+# OVH provider
 variable "ovh_endpoint" {
   description = "OVH API endpoint"
 }
@@ -21,7 +21,7 @@ variable "ovh_region" {
   description = "OVH public cloud region"
 }
 
-// Google Cloud provider
+# Google Cloud provider
 variable "gcp_project_id" {
   description = "GCP project ID"
 }
@@ -32,7 +32,7 @@ variable "gcp_billing_notification_email" {
   description = "GCP billing notification email address"
 }
 
-// Grafana provider
+# Grafana provider
 variable "grafana_url" {
   description = "Grafana URL"
 }
@@ -48,7 +48,7 @@ variable "grafana_sm_access_token" {
   sensitive   = true
 }
 
-// Kubernetes provider
+# Kubernetes provider
 variable "k8s_host" {
   description = "Kubernetes master host name"
 }
@@ -60,7 +60,7 @@ variable "k8s_token" {
   sensitive   = true
 }
 
-// Kubernetes config
+# Kubernetes config
 variable "k8s_calico_version" {
   description = "Calico Helm chart version"
 }
@@ -126,7 +126,7 @@ variable "k8s_velero_s3_secret_access_key" {
   sensitive   = true
 }
 
-// DNS config
+# DNS config
 variable "dns_zone" {
   description = "DNS zone name"
 }
@@ -141,7 +141,7 @@ variable "dns_records" {
   description = "DNS records"
 }
 
-// Infra
+# Infra
 variable "infra_namespace" {
   description = "Infra Kubernetes namespace"
 }
@@ -178,7 +178,7 @@ variable "infra_otelcol_version" {
   description = "OpenTelemetry Collector Helm chart version"
 }
 
-// Storage
+# Storage
 variable "storage_bucket_prefix" {
   description = "Storage buckets prefix"
 }
@@ -225,7 +225,7 @@ variable "storage_bucket_rules" {
   description = "Storage bucket lifecycle rules (map of bucket name to list of rules)"
 }
 
-// Uptime checks
+# Uptime checks
 variable "uptime_check_urls" {
   default     = []
   type        = list(string)
@@ -238,7 +238,7 @@ variable "uptime_timeout" {
   description = "Uptime check timeout (ms)"
 }
 
-// VPN
+# VPN
 variable "vpn_machine_type" {
   description = "VPN instance machine type"
 }

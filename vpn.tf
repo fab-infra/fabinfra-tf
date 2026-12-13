@@ -1,4 +1,4 @@
-// VPN instance
+# VPN instance
 resource "google_compute_instance" "vpn_instance" {
   for_each                  = toset(var.vpn_zones)
   name                      = "vpn-${each.value}"
@@ -33,7 +33,7 @@ resource "google_compute_instance" "vpn_instance" {
   }
 }
 
-// External IP
+# External IP
 resource "google_compute_address" "vpn_ip" {
   for_each     = toset(var.vpn_zones)
   name         = "vpn-ip-${each.value}"
@@ -42,7 +42,7 @@ resource "google_compute_address" "vpn_ip" {
   network_tier = "PREMIUM"
 }
 
-// Startup script
+# Startup script
 resource "google_storage_bucket_object" "vpn_startup_script" {
   name   = "vpn_startup_script.sh"
   bucket = google_storage_bucket.gcs_bucket_project.name
@@ -53,7 +53,7 @@ resource "google_storage_bucket_object" "vpn_startup_script" {
   })
 }
 
-// VPN CA secret
+# VPN CA secret
 resource "google_secret_manager_secret" "vpn_cacert_secret" {
   secret_id = "vpn-cacert"
 
@@ -66,7 +66,7 @@ resource "google_secret_manager_secret_version" "vpn_cacert_secret_version" {
   secret_data = var.vpn_cacert
 }
 
-// VPN public key secret
+# VPN public key secret
 resource "google_secret_manager_secret" "vpn_servercert_secret" {
   secret_id = "vpn-servercert"
 
@@ -79,7 +79,7 @@ resource "google_secret_manager_secret_version" "vpn_servercert_secret_version" 
   secret_data = var.vpn_servercert
 }
 
-// VPN private key secret
+# VPN private key secret
 resource "google_secret_manager_secret" "vpn_serverkey_secret" {
   secret_id = "vpn-serverkey"
 
@@ -92,7 +92,7 @@ resource "google_secret_manager_secret_version" "vpn_serverkey_secret_version" {
   secret_data = var.vpn_serverkey
 }
 
-// Service account
+# Service account
 resource "google_service_account" "vpn_sa" {
   account_id   = "vpn-instance"
   display_name = "VPN Service Account"
@@ -128,7 +128,7 @@ resource "google_secret_manager_secret_iam_member" "vpn_sa_iam_secret_accessor_s
   member    = "serviceAccount:${google_service_account.vpn_sa.email}"
 }
 
-// Firewall rule
+# Firewall rule
 resource "google_compute_firewall" "vpn_firewall" {
   name          = "allow-openvpn"
   network       = "default"
@@ -141,7 +141,7 @@ resource "google_compute_firewall" "vpn_firewall" {
   }
 }
 
-// DNS record
+# DNS record
 resource "ovh_domain_zone_record" "vpn_dns_record" {
   for_each  = toset(var.vpn_zones)
   zone      = var.dns_zone

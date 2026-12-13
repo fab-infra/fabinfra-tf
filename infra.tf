@@ -1,4 +1,4 @@
-// Kubernetes namespace
+# Kubernetes namespace
 resource "kubernetes_namespace_v1" "infra_ns" {
   metadata {
     name = var.infra_namespace
@@ -8,7 +8,7 @@ resource "kubernetes_namespace_v1" "infra_ns" {
   }
 }
 
-// Network policy for pods in same namespace
+# Network policy for pods in same namespace
 resource "kubernetes_network_policy_v1" "infra_network_policy_same_ns" {
   metadata {
     name      = "allow-same-namespace"
@@ -27,7 +27,7 @@ resource "kubernetes_network_policy_v1" "infra_network_policy_same_ns" {
   }
 }
 
-// Network policy for ingress nginx
+# Network policy for ingress nginx
 resource "kubernetes_network_policy_v1" "infra_network_policy_ingress_nginx" {
   metadata {
     name      = "allow-ingress-nginx"
@@ -49,7 +49,7 @@ resource "kubernetes_network_policy_v1" "infra_network_policy_ingress_nginx" {
   }
 }
 
-// Network policy for elastic operator
+# Network policy for elastic operator
 resource "kubernetes_network_policy_v1" "infra_network_policy_elastic_system" {
   metadata {
     name      = "allow-elastic-system"
@@ -71,7 +71,7 @@ resource "kubernetes_network_policy_v1" "infra_network_policy_elastic_system" {
   }
 }
 
-// Network policy for elasticsearch
+# Network policy for elasticsearch
 resource "kubernetes_network_policy_v1" "infra_network_policy_elasticsearch" {
   metadata {
     name      = "allow-elasticsearch"
@@ -93,7 +93,7 @@ resource "kubernetes_network_policy_v1" "infra_network_policy_elasticsearch" {
   }
 }
 
-// APM server
+# APM server
 resource "helm_release" "infra_apm" {
   name      = "apm"
   chart     = "${path.module}/infra/charts/apm"
@@ -102,7 +102,7 @@ resource "helm_release" "infra_apm" {
   values = [file("${path.module}/infra/values/apm.values.yaml")]
 }
 
-// Backups
+# Backups
 resource "helm_release" "infra_backups" {
   name      = "backups"
   chart     = "${path.module}/infra/charts/backups"
@@ -125,7 +125,7 @@ resource "helm_release" "infra_backups" {
   ]
 }
 
-// Certificates
+# Certificates
 resource "helm_release" "infra_certificates" {
   name      = "certificates"
   chart     = "${path.module}/infra/charts/certificates"
@@ -134,7 +134,7 @@ resource "helm_release" "infra_certificates" {
   values = [file("${path.module}/infra/values/certificates.values.yaml")]
 }
 
-// Elasticsearch
+# Elasticsearch
 resource "helm_release" "infra_elasticsearch" {
   name      = "elasticsearch"
   chart     = "${path.module}/infra/charts/elasticsearch"
@@ -143,7 +143,7 @@ resource "helm_release" "infra_elasticsearch" {
   values = [file("${path.module}/infra/values/elasticsearch.values.yaml")]
 }
 
-// Kibana
+# Kibana
 resource "helm_release" "infra_kibana" {
   name      = "kibana"
   chart     = "${path.module}/infra/charts/kibana"
@@ -152,7 +152,7 @@ resource "helm_release" "infra_kibana" {
   values = [file("${path.module}/infra/values/kibana.values.yaml")]
 }
 
-// OpenTelemetry Collector Agent
+# OpenTelemetry Collector Agent
 resource "helm_release" "infra_otelcol_agent" {
   name       = "otelcol"
   repository = "https://open-telemetry.github.io/opentelemetry-helm-charts"
@@ -180,7 +180,7 @@ moved {
   to   = helm_release.infra_otelcol_agent
 }
 
-// OpenTelemetry Collector Gateway
+# OpenTelemetry Collector Gateway
 resource "helm_release" "infra_otelcol_gateway" {
   name       = "otelcol-gateway"
   repository = "https://open-telemetry.github.io/opentelemetry-helm-charts"

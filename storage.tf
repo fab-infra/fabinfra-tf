@@ -1,4 +1,4 @@
-// OVH storage buckets
+# OVH storage buckets
 resource "ovh_cloud_storage_object_bucket" "ovh_bucket" {
   for_each     = toset(var.storage_bucket_names)
   service_name = var.ovh_project_id
@@ -8,7 +8,7 @@ resource "ovh_cloud_storage_object_bucket" "ovh_bucket" {
   versioning   = try(var.storage_bucket_options[each.value].versioning, null)
 }
 
-// OVH storage buckets lifecycle rules
+# OVH storage buckets lifecycle rules
 resource "ovh_cloud_storage_object_bucket_lifecycle" "ovh_bucket_lifecycle" {
   for_each     = var.storage_bucket_rules
   service_name = ovh_cloud_storage_object_bucket.ovh_bucket[each.key].service_name
@@ -16,7 +16,7 @@ resource "ovh_cloud_storage_object_bucket_lifecycle" "ovh_bucket_lifecycle" {
   rules        = each.value
 }
 
-// GCS bucket for project files
+# GCS bucket for project files
 resource "google_storage_bucket" "gcs_bucket_project" {
   name                        = var.gcp_project_id
   project                     = var.gcp_project_id
@@ -25,7 +25,7 @@ resource "google_storage_bucket" "gcs_bucket_project" {
   uniform_bucket_level_access = true
 }
 
-// GCS buckets for backups
+# GCS buckets for backups
 resource "google_storage_bucket" "gcs_bucket" {
   for_each                    = toset(var.storage_bucket_names)
   name                        = "${var.storage_bucket_prefix}-${each.value}"
@@ -35,7 +35,7 @@ resource "google_storage_bucket" "gcs_bucket" {
   uniform_bucket_level_access = true
 }
 
-// Service Account with Storage Object Admin role
+# Service Account with Storage Object Admin role
 resource "google_service_account" "gcs_sa" {
   account_id   = "storage-writer"
   project      = var.gcp_project_id

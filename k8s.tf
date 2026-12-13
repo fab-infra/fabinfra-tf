@@ -1,4 +1,4 @@
-// Local storage class
+# Local storage class
 resource "kubernetes_storage_class_v1" "k8s_local_storage" {
   metadata {
     name = "local-storage"
@@ -7,7 +7,7 @@ resource "kubernetes_storage_class_v1" "k8s_local_storage" {
   volume_binding_mode = "WaitForFirstConsumer"
 }
 
-// Extra namespaces
+# Extra namespaces
 resource "kubernetes_namespace_v1" "k8s_extra_ns" {
   for_each = toset(var.k8s_namespaces)
 
@@ -19,7 +19,7 @@ resource "kubernetes_namespace_v1" "k8s_extra_ns" {
   }
 }
 
-// Calico Tigera operator
+# Calico Tigera operator
 resource "kubernetes_namespace_v1" "k8s_calico_ns" {
   metadata {
     name = "tigera-operator"
@@ -38,7 +38,7 @@ resource "helm_release" "k8s_calico" {
   values = [file("${path.module}/k8s/values/calico.values.yaml")]
 }
 
-// Cert-manager
+# Cert-manager
 resource "kubernetes_namespace_v1" "k8s_certmanager_ns" {
   metadata {
     name = "cert-manager"
@@ -57,7 +57,7 @@ resource "helm_release" "k8s_certmanager" {
   values = [file("${path.module}/k8s/values/cert-manager.values.yaml")]
 }
 
-// Cert-manager configuratrion
+# Cert-manager configuratrion
 resource "helm_release" "k8s_certmanager_config" {
   name      = "cert-manager-config"
   chart     = "${path.module}/k8s/charts/cert-manager-config"
@@ -77,7 +77,7 @@ resource "helm_release" "k8s_certmanager_config" {
   ]
 }
 
-// Cert-manager webhook for OVH
+# Cert-manager webhook for OVH
 resource "helm_release" "k8s_certmanager_webhook_ovh" {
   name       = "cert-manager-webhook-ovh"
   repository = "https://aureq.github.io/cert-manager-webhook-ovh/"
@@ -103,7 +103,7 @@ resource "helm_release" "k8s_certmanager_webhook_ovh" {
   ]
 }
 
-// Elastic ECK operator
+# Elastic ECK operator
 resource "kubernetes_namespace_v1" "k8s_elastic_operator_ns" {
   metadata {
     name = "elastic-system"
@@ -120,7 +120,7 @@ resource "helm_release" "k8s_elastic_operator" {
   namespace  = kubernetes_namespace_v1.k8s_elastic_operator_ns.metadata[0].name
 }
 
-// Ingress Nginx
+# Ingress Nginx
 resource "kubernetes_namespace_v1" "k8s_ingress_nginx_ns" {
   metadata {
     name = "ingress-nginx"
@@ -146,7 +146,7 @@ resource "helm_release" "k8s_ingress_nginx" {
   ]
 }
 
-// Kubelet CSR Approver
+# Kubelet CSR Approver
 resource "helm_release" "k8s_kubelet_csr_approver" {
   name       = "kubelet-csr-approver"
   repository = "https://postfinance.github.io/kubelet-csr-approver/"
@@ -155,7 +155,7 @@ resource "helm_release" "k8s_kubelet_csr_approver" {
   namespace  = "kube-system"
 }
 
-// Metrics Server
+# Metrics Server
 resource "helm_release" "k8s_metrics_server" {
   name       = "metrics-server"
   repository = "https://kubernetes-sigs.github.io/metrics-server/"
@@ -164,7 +164,7 @@ resource "helm_release" "k8s_metrics_server" {
   namespace  = "kube-system"
 }
 
-// OpenEBS
+# OpenEBS
 resource "kubernetes_namespace_v1" "k8s_openebs_ns" {
   metadata {
     name = "openebs"
@@ -183,7 +183,7 @@ resource "helm_release" "k8s_openebs" {
   values = [file("${path.module}/k8s/values/openebs.values.yaml")]
 }
 
-// Velero
+# Velero
 resource "kubernetes_namespace_v1" "k8s_velero_ns" {
   metadata {
     name = "velero"
