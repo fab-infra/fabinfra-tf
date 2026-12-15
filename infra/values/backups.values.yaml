@@ -24,6 +24,7 @@ backups:
     backends: s3,gcs
     args: |
       s3:fabinfra-net-backups gcs:fabinfra-net-backups --checksum
+      s3:fabinfra-net-terraform gcs:fabinfra-net-terraform --checksum
 
 schedules:
   sync: "30 3 * * *"
