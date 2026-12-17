@@ -19,6 +19,53 @@ resource "kubernetes_namespace_v1" "k8s_extra_ns" {
   }
 }
 
+# Agentgateway
+resource "kubernetes_namespace_v1" "k8s_agentgateway_ns" {
+  metadata {
+    name = "agentgateway-system"
+    labels = {
+      "name" = "agentgateway-system"
+    }
+  }
+}
+resource "helm_release" "k8s_agentgateway_crds" {
+  name       = "agentgateway-crds"
+  repository = "oci://cr.agentgateway.dev/charts"
+  chart      = "agentgateway-crds"
+  version    = var.k8s_agentgateway_version
+  namespace  = kubernetes_namespace_v1.k8s_agentgateway_ns.metadata[0].name
+}
+resource "helm_release" "k8s_agentgateway" {
+  name       = "agentgateway"
+  repository = "oci://cr.agentgateway.dev/charts"
+  chart      = "agentgateway"
+  version    = var.k8s_agentgateway_version
+  namespace  = kubernetes_namespace_v1.k8s_agentgateway_ns.metadata[0].name
+
+  values = [file("${path.module}/k8s/values/agentgateway.values.yaml")]
+
+  depends_on = [helm_release.k8s_agentgateway_crds]
+}
+resource "kubernetes_manifest" "k8s_agentgateway_parameters" {
+  manifest = {
+    "apiVersion" = "agentgateway.dev/v1alpha1"
+    "kind"       = "AgentgatewayParameters"
+    "metadata" = {
+      "name" = "agentgateway-proxy"
+      "namespace" = kubernetes_namespace_v1.k8s_agentgateway_ns.metadata[0].name
+    }
+    "spec" = {
+      "service" = {
+        "spec" = {
+          "externalIPs" = var.k8s_agentgateway_external_ips
+          "externalTrafficPolicy" = "Local"
+          "type" = "ClusterIP"
+        }
+      }
+    }
+  }
+}
+
 # Calico Tigera operator
 resource "kubernetes_namespace_v1" "k8s_calico_ns" {
   metadata {
