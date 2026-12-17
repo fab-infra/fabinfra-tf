@@ -1,0 +1,4 @@
+nodeSelector:
+  server-role-web: "true"
+istio:
+  enabled: false

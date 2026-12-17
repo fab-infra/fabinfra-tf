@@ -1,0 +1,17 @@
+gateway:
+  - name: agentgateway-proxy
+    annotations:
+      cert-manager.io/cluster-issuer: selfsigned
+    parameters:
+      service:
+        spec:
+          externalTrafficPolicy: Local
+          type: ClusterIP
+    allowedListeners:
+      namespaces:
+        from: Same
+    listeners:
+      - name: http
+        protocol: HTTP
+        port: 80
+        hostname: default

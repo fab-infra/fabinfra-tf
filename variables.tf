@@ -61,6 +61,13 @@ variable "k8s_token" {
 }
 
 # Kubernetes config
+variable "k8s_agentgateway_version" {
+  description = "Agentgateway Helm chart version"
+}
+variable "k8s_agentgateway_external_ips" {
+  type        = list(string)
+  description = "Agentgateway external IPs list"
+}
 variable "k8s_calico_version" {
   description = "Calico Helm chart version"
 }

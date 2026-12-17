@@ -23,6 +23,8 @@ k8s_host = "https://k8s-master.fabinfra.net:6443"
 #k8s_token = "toComplete"
 
 # Kubernetes config
+k8s_agentgateway_version = "v1.8.1"
+k8s_agentgateway_external_ips = ["10.8.2.1"]
 k8s_calico_version = "v3.32.4"
 k8s_certmanager_version = "v1.21.3"
 # k8s_certmanager_root_ca_crt = "toComplete"

@@ -1,0 +1,41 @@
+{{- range .Values.gateway }}
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: {{ .name }}
+  labels:
+    {{- include "agentgatewayConfig.labels" $ | nindent 4 }}
+  {{- with .annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  gatewayClassName: agentgateway
+  {{- if .parameters }}
+  infrastructure:
+    parametersRef:
+      name: {{ .name }}
+      group: agentgateway.dev
+      kind: AgentgatewayParameters
+  {{- end }}
+  {{- with .allowedListeners }}
+  allowedListeners:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  {{- with .listeners }}
+  listeners:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+{{- if .parameters }}
+---
+apiVersion: agentgateway.dev/v1alpha1
+kind: AgentgatewayParameters
+metadata:
+  name: {{ .name }}
+  labels:
+    {{- include "agentgatewayConfig.labels" $ | nindent 4 }}
+spec:
+  {{- toYaml .parameters | nindent 2 }}
+{{- end }}
+---
+{{- end }}
