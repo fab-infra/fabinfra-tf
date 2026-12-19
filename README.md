@@ -4,7 +4,7 @@ This repository holds infrastructure definition and configuration for the **fabi
 
 ## Architecture
 
-All resources in this repository are managed by [Terraform](https://www.terraform.io). Workloads are deployed as containers on a [Kubernetes](https://kubernetes.io) cluster using [Helm](https://helm.sh).
+All resources in this repository are managed by [OpenTofu](https://opentofu.org). Workloads are deployed as containers on a [Kubernetes](https://kubernetes.io) cluster using [Helm](https://helm.sh).
 
 The main infrastructure components are:
 - DNS records (`dns.tf`)
@@ -20,7 +20,7 @@ The main underlying provider is currently [OVH](https://www.ovh.com). Some resou
 
 ### From your computer
 
-For local development and deployment, download and install [Terraform CLI](https://www.terraform.io/downloads.html).
+For local development and deployment, download and install [OpenTofu](https://opentofu.org/docs/intro/install/).
 
 Set the `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` environment variables for S3 backend authentication.
 
@@ -31,18 +31,18 @@ Create a `terraform.tfvars` file to customize sensitive variables marked as `"to
 When done, you may execute the following commands in this repository:
 ```
 # Download plugins and current state
-terraform init
+tofu init
 
 # Preview infrastructure changes
-terraform plan
+tofu plan
 
 # Apply infrastructure changes
-terraform apply
+tofu apply
 ```
 
 ### From GitHub Actions
 
-Pull requests to `master` run a Terraform plan (fork PRs are skipped). Pushes to `master` run plan and apply after approval through the `prod` GitHub environment. Runs are serialized: a newer pending push replaces an older pending push, without cancelling the running workflow.
+Pull requests to `master` run plan only (fork PRs are skipped). Pushes to `master` run plan and apply after approval through the `prod` GitHub environment. Runs are serialized: a newer pending push replaces an older pending push, without cancelling the running workflow.
 
 Prerequisites :
 

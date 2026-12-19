@@ -25,12 +25,12 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
-  - package-ecosystem: "terraform"
+  - package-ecosystem: "opentofu"
     directory: "/"
     schedule:
       interval: "monthly"
     commit-message:
-      prefix: "terraform"
+      prefix: "tf"
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]

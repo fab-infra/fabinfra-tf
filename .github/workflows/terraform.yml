@@ -42,24 +42,24 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Set up Terraform
-        uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+      - name: Set up OpenTofu
+        uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
 
-      - name: Download Terraform variables
+      - name: Download variables
         run: |
           aws configure set default.s3.preferred_transfer_client classic
           aws s3 cp "s3://${S3_BUCKET}/terraform.tfvars" terraform.tfvars \
             --endpoint-url "$S3_ENDPOINT" --region "$S3_REGION" --only-show-errors
 
-      - name: Initialize Terraform
-        run: terraform init -input=false
+      - name: Initialize
+        run: tofu init -input=false
 
-      - name: Create Terraform plan
+      - name: Create plan
         id: create-plan
-        run: terraform plan -input=false -no-color -detailed-exitcode -out=terraform.tfplan
+        run: tofu plan -input=false -no-color -detailed-exitcode -out=terraform.tfplan
         continue-on-error: true
 
-      - name: Check Terraform plan result
+      - name: Check plan result
         if: steps.create-plan.outputs.exitcode != '0' && steps.create-plan.outputs.exitcode != '2'
         run: echo "Plan has errors, please check the previous step logs." && exit 1
 
@@ -74,9 +74,8 @@ jobs:
           echo "plan_key=${plan_key}" >> "$GITHUB_OUTPUT"
           echo "plan_sha256=${plan_sha256}" >> "$GITHUB_OUTPUT"
 
-      - name: Add comment to Pull Request
+      - name: Write plan result
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-        if: github.event_name == 'pull_request'
         env:
           PLAN_STDOUT: "terraform\n${{ steps.create-plan.outputs.stdout }}"
           PLAN_OUTCOME: ${{ steps.create-plan.outputs.exitcode == '2' && 'success' || steps.create-plan.outcome }}
@@ -91,14 +90,18 @@ jobs:
             ${process.env.PLAN_STDOUT}
             \`\`\`
 
-            </details>`;
+            </details>\n`;
 
-            github.rest.issues.createComment({
-              issue_number: context.issue.number,
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              body: output
-            })
+            require('fs').appendFileSync(process.env.GITHUB_STEP_SUMMARY, output);
+
+            if (context.eventName === 'pull_request') {
+              await github.rest.issues.createComment({
+                issue_number: context.issue.number,
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                body: output
+              });
+            }
 
   apply:
     name: Terraform apply
@@ -116,11 +119,11 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Set up Terraform
-        uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+      - name: Set up OpenTofu
+        uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
 
-      - name: Initialize Terraform
-        run: terraform init -input=false
+      - name: Initialize
+        run: tofu init -input=false
 
       - name: Download plan
         env:
@@ -133,7 +136,7 @@ jobs:
           echo "${PLAN_SHA256}  terraform.tfplan" | sha256sum --check
 
       - name: Apply approved plan
-        run: terraform apply -input=false -no-color terraform.tfplan
+        run: tofu apply -input=false -no-color terraform.tfplan
 
       - name: Delete applied plan
         env:
