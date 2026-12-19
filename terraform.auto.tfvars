@@ -1,3 +1,6 @@
+# State encryption
+#encryption_passphrase = "toComplete"
+
 # OVH provider
 ovh_endpoint = "ovh-eu"
 #ovh_application_key = "toComplete"

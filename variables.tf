@@ -1,3 +1,9 @@
+# State encryption
+variable "encryption_passphrase" {
+  description = "Passphrase for state encryption"
+  sensitive   = true
+}
+
 # OVH provider
 variable "ovh_endpoint" {
   description = "OVH API endpoint"
