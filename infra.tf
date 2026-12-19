@@ -27,6 +27,28 @@ resource "kubernetes_network_policy_v1" "infra_network_policy_same_ns" {
   }
 }
 
+# Network policy for agentgateway
+resource "kubernetes_network_policy_v1" "infra_network_policy_agentgateway" {
+  metadata {
+    name      = "allow-agentgateway"
+    namespace = kubernetes_namespace_v1.infra_ns.metadata[0].name
+  }
+  spec {
+    policy_types = ["Ingress"]
+    pod_selector {
+    }
+    ingress {
+      from {
+        namespace_selector {
+          match_labels = {
+            "name" = "agentgateway-system"
+          }
+        }
+      }
+    }
+  }
+}
+
 # Network policy for ingress nginx
 resource "kubernetes_network_policy_v1" "infra_network_policy_ingress_nginx" {
   metadata {
