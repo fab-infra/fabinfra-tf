@@ -3,6 +3,16 @@ gateway:
     annotations:
       cert-manager.io/cluster-issuer: selfsigned
     parameters:
+      workload:
+        kind: DaemonSet
+      daemonSet:
+        spec:
+          updateStrategy:
+            type: RollingUpdate
+          template:
+            spec:
+              nodeSelector:
+                server-role-web: "true"
       service:
         spec:
           externalTrafficPolicy: Local
@@ -14,7 +24,6 @@ gateway:
       - name: http
         protocol: HTTP
         port: 80
-        hostname: default
 
 listenerSet:
   - name: infra
@@ -107,3 +116,17 @@ listenerSet:
             selector:
               matchLabels:
                 name: domain-jediholo-net
+
+httpRoute:
+  - name: redirect-http-to-https
+    spec:
+      parentRefs:
+        - name: agentgateway-proxy
+          kind: Gateway
+          sectionName: http
+      rules:
+        - filters:
+            - type: RequestRedirect
+              requestRedirect:
+                scheme: https
+                statusCode: 308
