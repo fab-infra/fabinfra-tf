@@ -36,22 +36,21 @@ spec:
           weight: 1
     {{- end }}
 ---
-apiVersion: gateway.networking.k8s.io/v1
-kind: BackendTLSPolicy
+apiVersion: agentgateway.dev/v1alpha1
+kind: AgentgatewayPolicy
 metadata:
   name: {{ $fullName }}
   labels:
     {{- include "kibana.labels" . | nindent 4 }}
 spec:
   targetRefs:
-    - group: ''
+    - group: ""
       kind: Service
       name: {{ $fullName }}-kb-http
-      sectionName: https
-  validation:
-    caCertificateRefs:
-      - group: ''
-        kind: Secret
-        name: {{ $fullName }}-kb-http-ca-internal
-    hostname: {{ $fullName }}-kb-http
+  backend:
+    tls:
+      caCertificateRefs:
+        - name: {{ $fullName }}-kb-http-certs-public
+          kind: Secret
+      sni: {{ $fullName }}-kb-http
 {{- end }}

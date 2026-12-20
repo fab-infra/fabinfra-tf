@@ -29,3 +29,13 @@ ingress:
     - secretName: apm-tls
       hosts:
         - "apm.fabinfra.net"
+
+httpRoute:
+  enabled: true
+  parentRefs:
+    - name: infra
+      namespace: agentgateway-system
+      kind: ListenerSet
+      sectionName: https
+  hostnames:
+    - "apm.fabinfra.net"

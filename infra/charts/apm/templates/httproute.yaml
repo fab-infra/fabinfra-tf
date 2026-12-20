@@ -36,22 +36,21 @@ spec:
           weight: 1
     {{- end }}
 ---
-apiVersion: gateway.networking.k8s.io/v1
-kind: BackendTLSPolicy
+apiVersion: agentgateway.dev/v1alpha1
+kind: AgentgatewayPolicy
 metadata:
   name: {{ $fullName }}
   labels:
     {{- include "apm.labels" . | nindent 4 }}
 spec:
   targetRefs:
-    - group: ''
+    - group: ""
       kind: Service
       name: {{ $fullName }}-apm-http
-      sectionName: https
-  validation:
-    caCertificateRefs:
-      - group: ''
-        kind: Secret
-        name: {{ $fullName }}-apm-http-ca-internal
-    hostname: {{ $fullName }}-apm-http
+  backend:
+    tls:
+      caCertificateRefs:
+        - name: {{ $fullName }}-apm-http-certs-public
+          kind: Secret
+      sni: {{ $fullName }}-apm-http
 {{- end }}
