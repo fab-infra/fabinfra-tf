@@ -32,7 +32,6 @@ httpRoute:
     - name: infra
       namespace: agentgateway-system
       kind: ListenerSet
-      sectionName: https
   hostnames:
     - "kibana.fabinfra.net"
 

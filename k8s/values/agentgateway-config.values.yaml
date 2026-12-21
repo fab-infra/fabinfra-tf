@@ -31,10 +31,15 @@ listenerSet:
     annotations:
       cert-manager.io/cluster-issuer: letsencrypt-prod-ovh
     listeners:
-      - name: http
-        protocol: HTTP
-        port: 80
-        hostname: "*.fabinfra.net"
+      - name: https-root
+        protocol: HTTPS
+        port: 443
+        hostname: "fabinfra.net"
+        tls:
+          certificateRefs:
+            - kind: Secret
+              group: ""
+              name: fabinfra-net-tls
         allowedRoutes:
           namespaces:
             from: Selector
@@ -61,10 +66,15 @@ listenerSet:
     annotations:
       cert-manager.io/cluster-issuer: letsencrypt-prod-ovh
     listeners:
-      - name: http
-        protocol: HTTP
-        port: 80
-        hostname: "*.crespel.me"
+      - name: https-root
+        protocol: HTTPS
+        port: 443
+        hostname: "crespel.me"
+        tls:
+          certificateRefs:
+            - kind: Secret
+              group: ""
+              name: crespel-me-tls
         allowedRoutes:
           namespaces:
             from: Selector
@@ -91,10 +101,15 @@ listenerSet:
     annotations:
       cert-manager.io/cluster-issuer: letsencrypt-prod-ovh
     listeners:
-      - name: http
-        protocol: HTTP
-        port: 80
-        hostname: "*.jediholo.net"
+      - name: https-root
+        protocol: HTTPS
+        port: 443
+        hostname: "jediholo.net"
+        tls:
+          certificateRefs:
+            - kind: Secret
+              group: ""
+              name: jediholo-net-tls
         allowedRoutes:
           namespaces:
             from: Selector
@@ -139,6 +154,15 @@ policy:
           kind: Gateway
           name: agentgateway-proxy
       frontend:
+        accessLog:
+          attributes:
+            add:
+              - name: backend_name
+                expression: backend.name
+              - name: http_referer
+                expression: request.headers["referer"]
+              - name: http_user_agent
+                expression: request.headers["user-agent"]
         http:
           http1HeaderCase: Preserve
           http1IdleTimeout: 10m
@@ -159,3 +183,18 @@ policy:
         timeouts:
           request: 5m
           responseIdle: 5m
+        transformation:
+          request:
+            set:
+              - name: X-Forwarded-For
+                value: source.address
+              - name: X-Forwarded-Proto
+                value: request.scheme
+              - name: X-Forwarded-Scheme
+                value: request.scheme
+              - name: X-Forwarded-Host
+                value: request.host
+              - name: X-Forwarded-Port
+                value: 'string(destination.port)'
+              - name: X-Real-IP
+                value: source.address
