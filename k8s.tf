@@ -19,6 +19,37 @@ resource "kubernetes_namespace_v1" "k8s_extra_ns" {
   }
 }
 
+# Gateway cluster roles
+resource "kubernetes_cluster_role_v1" "k8s_gateway_httproute_view" {
+  metadata {
+    name = "gateway-httproute-view"
+    labels = {
+      "rbac.authorization.k8s.io/aggregate-to-view"  = "true"
+      "rbac.authorization.k8s.io/aggregate-to-edit"  = "true"
+      "rbac.authorization.k8s.io/aggregate-to-admin" = "true"
+    }
+  }
+  rule {
+    api_groups = ["gateway.networking.k8s.io"]
+    resources  = ["httproutes"]
+    verbs      = ["get", "list", "watch"]
+  }
+}
+resource "kubernetes_cluster_role_v1" "k8s_gateway_httproute_edit" {
+  metadata {
+    name = "gateway-httproute-edit"
+    labels = {
+      "rbac.authorization.k8s.io/aggregate-to-edit"  = "true"
+      "rbac.authorization.k8s.io/aggregate-to-admin" = "true"
+    }
+  }
+  rule {
+    api_groups = ["gateway.networking.k8s.io"]
+    resources  = ["httproutes"]
+    verbs      = ["create", "update", "patch", "delete", "deletecollection"]
+  }
+}
+
 # Agentgateway
 resource "kubernetes_namespace_v1" "k8s_agentgateway_ns" {
   metadata {
@@ -47,9 +78,9 @@ resource "helm_release" "k8s_agentgateway" {
   depends_on = [helm_release.k8s_agentgateway_crds]
 }
 resource "helm_release" "k8s_agentgateway_config" {
-  name       = "agentgateway-config"
+  name      = "agentgateway-config"
   chart     = "${path.module}/k8s/charts/agentgateway-config"
-  namespace  = kubernetes_namespace_v1.k8s_agentgateway_ns.metadata[0].name
+  namespace = kubernetes_namespace_v1.k8s_agentgateway_ns.metadata[0].name
 
   values = [file("${path.module}/k8s/values/agentgateway-config.values.yaml")]
 
