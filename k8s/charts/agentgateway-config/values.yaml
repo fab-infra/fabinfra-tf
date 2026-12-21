@@ -17,3 +17,7 @@ listenerSet: []
   #   annotations: {}
   #   gateway: agentgateway-proxy
   #   listeners: []
+
+policy: []
+  # - name: example-policy
+  #   spec: {}

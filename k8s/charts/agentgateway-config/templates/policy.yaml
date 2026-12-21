@@ -1,0 +1,11 @@
+{{- range .Values.policy }}
+apiVersion: agentgateway.dev/v1alpha1
+kind: AgentgatewayPolicy
+metadata:
+  name: {{ .name }}
+  labels:
+    {{- include "agentgatewayConfig.labels" $ | nindent 4 }}
+spec:
+  {{- toYaml .spec | nindent 2 }}
+---
+{{- end }}

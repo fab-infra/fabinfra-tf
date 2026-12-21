@@ -130,3 +130,32 @@ httpRoute:
               requestRedirect:
                 scheme: https
                 statusCode: 308
+
+policy:
+  - name: agentgateway-proxy
+    spec:
+      targetRefs:
+        - group: gateway.networking.k8s.io
+          kind: Gateway
+          name: agentgateway-proxy
+      frontend:
+        http:
+          http1HeaderCase: Preserve
+          http1IdleTimeout: 10m
+          maxConcurrentRequests: 2000
+        tcp:
+          maxConnections: 5000
+        tls:
+          cipherSuites: ["TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256", "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256", "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384", "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384", "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256", "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256"]
+          keyExchangeGroups: ["X25519_MLKEM768", "X25519", "P-256", "P-384"]
+          maxProtocolVersion: "1.3"
+          minProtocolVersion: "1.2"
+      backend:
+        tcp:
+          connectTimeout: 10s
+        http:
+          requestTimeout: 1h
+      traffic:
+        timeouts:
+          request: 5m
+          responseIdle: 5m
