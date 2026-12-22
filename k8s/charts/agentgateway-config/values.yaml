@@ -21,3 +21,9 @@ listenerSet: []
 policy: []
   # - name: example-policy
   #   spec: {}
+
+clusterRole:
+  backend:
+    enabled: true
+  policy:
+    enabled: true

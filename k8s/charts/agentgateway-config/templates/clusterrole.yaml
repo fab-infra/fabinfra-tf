@@ -1,0 +1,81 @@
+{{- if .Values.clusterRole.backend.enabled }}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: agentgateway-backend-view
+  labels:
+    rbac.authorization.k8s.io/aggregate-to-view: "true"
+    rbac.authorization.k8s.io/aggregate-to-edit: "true"
+    rbac.authorization.k8s.io/aggregate-to-admin: "true"
+    {{- include "agentgatewayConfig.labels" $ | nindent 4 }}
+rules:
+  - apiGroups:
+      - agentgateway.dev
+    resources:
+      - agentgatewaybackends
+    verbs:
+      - get
+      - list
+      - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: agentgateway-backend-edit
+  labels:
+    rbac.authorization.k8s.io/aggregate-to-edit: "true"
+    rbac.authorization.k8s.io/aggregate-to-admin: "true"
+    {{- include "agentgatewayConfig.labels" $ | nindent 4 }}
+rules:
+  - apiGroups:
+      - agentgateway.dev
+    resources:
+      - agentgatewaybackends
+    verbs:
+      - create
+      - update
+      - patch
+      - delete
+      - deletecollection
+{{- end }}
+---
+{{- if .Values.clusterRole.policy.enabled }}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: agentgateway-policy-view
+  labels:
+    rbac.authorization.k8s.io/aggregate-to-view: "true"
+    rbac.authorization.k8s.io/aggregate-to-edit: "true"
+    rbac.authorization.k8s.io/aggregate-to-admin: "true"
+    {{- include "agentgatewayConfig.labels" $ | nindent 4 }}
+rules:
+  - apiGroups:
+      - agentgateway.dev
+    resources:
+      - agentgatewaypolicies
+    verbs:
+      - get
+      - list
+      - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: agentgateway-policy-edit
+  labels:
+    rbac.authorization.k8s.io/aggregate-to-edit: "true"
+    rbac.authorization.k8s.io/aggregate-to-admin: "true"
+    {{- include "agentgatewayConfig.labels" $ | nindent 4 }}
+rules:
+  - apiGroups:
+      - agentgateway.dev
+    resources:
+      - agentgatewaypolicies
+    verbs:
+      - create
+      - update
+      - patch
+      - delete
+      - deletecollection
+{{- end }}

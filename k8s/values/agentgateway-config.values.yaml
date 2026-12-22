@@ -129,8 +129,12 @@ listenerSet:
           namespaces:
             from: Selector
             selector:
-              matchLabels:
-                name: domain-jediholo-net
+              matchExpressions:
+                - key: name
+                  operator: In
+                  values:
+                    - domain-jediholo-net
+                    - jka
 
 httpRoute:
   - name: redirect-http-to-https
