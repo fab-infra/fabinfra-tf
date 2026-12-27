@@ -27,7 +27,7 @@ k8s_host = "https://k8s-master.fabinfra.net:6443"
 
 # Kubernetes config
 k8s_agentgateway_version = "v1.8.1"
-k8s_agentgateway_external_ips = ["10.8.2.1"]
+k8s_agentgateway_external_ips = ["94.23.252.71"]
 k8s_calico_version = "v3.32.4"
 k8s_certmanager_version = "v1.21.3"
 # k8s_certmanager_root_ca_crt = "toComplete"
@@ -38,7 +38,7 @@ k8s_certmanager_webhook_ovh_version = "0.9.20"
 # k8s_certmanager_webhook_ovh_consumer_key = "toComplete"
 k8s_elastic_operator_version = "3.5.0"
 k8s_ingress_nginx_version = "4.14.3"
-k8s_ingress_nginx_external_ips = ["94.23.252.71"]
+k8s_ingress_nginx_external_ips = ["10.8.2.1"]
 k8s_kubelet_csr_approver_version = "1.2.12"
 k8s_metrics_server_version = "3.14.0"
 k8s_namespaces = ["domain-crespel-me", "domain-jediholo-net", "jka", "tests"]
