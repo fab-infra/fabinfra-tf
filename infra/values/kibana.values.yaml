@@ -11,21 +11,6 @@ podSecurityContext:
 nodeSelector:
   server-role-infra: 'true'
 
-ingress:
-  enabled: true
-  annotations:
-    cert-manager.io/cluster-issuer: letsencrypt-prod
-    nginx.ingress.kubernetes.io/backend-protocol: HTTPS
-  hosts:
-    - host: "kibana.fabinfra.net"
-      paths:
-        - path: /
-          pathType: Prefix
-  tls:
-    - secretName: kibana-tls
-      hosts:
-        - "kibana.fabinfra.net"
-
 httpRoute:
   enabled: true
   parentRefs:
